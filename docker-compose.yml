@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: boursa-db
+    environment:
+      POSTGRES_USER: boursa
+      POSTGRES_PASSWORD: boursa
+      POSTGRES_DB: boursa
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/sql
+      - ./data:/data
+
+volumes:
+  pgdata:
