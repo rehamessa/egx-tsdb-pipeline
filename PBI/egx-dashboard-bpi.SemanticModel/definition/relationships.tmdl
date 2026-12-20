@@ -1,0 +1,4 @@
+relationship AutoDetected_085656a2-80c7-47f9-8003-3bf0b4d7ed34
+	fromColumn: 'public v_market_returns'.ticker
+	toColumn: 'public market_tickers'.ticker
+
