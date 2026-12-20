@@ -1,0 +1,41 @@
+table 'public market_tickers'
+	lineageTag: a1c9b9b6-665e-482f-a8c8-b60234f17ecb
+
+	column ticker
+		dataType: string
+		lineageTag: 5a32eab4-1c33-4f43-877f-cc8239a24176
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: 77ef3ab8-15e5-4e8e-ad92-e7b0677a5fb8
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: debce8fa-b294-4a27-a739-65b3d815a6bb
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public market_tickers' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "boursa"),
+				    public_market_tickers = Source{[Schema="public",Item="market_tickers"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(public_market_tickers,{"public.market_prices"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

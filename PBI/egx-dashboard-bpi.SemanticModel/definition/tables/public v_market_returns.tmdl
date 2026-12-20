@@ -1,0 +1,105 @@
+table 'public v_market_returns'
+	lineageTag: f5fb079f-cabb-4599-993c-4554f2d79907
+
+	column ticker
+		dataType: string
+		lineageTag: 94920e6c-b19e-4778-a35b-361afcf6526b
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0fa33ece-b9bf-4ad3-b3da-3bd9398e7611
+		summarizeBy: none
+		sourceColumn: trade_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column open
+		dataType: double
+		lineageTag: fb687646-92a4-40b4-a999-ae9d4bc4f0e8
+		summarizeBy: sum
+		sourceColumn: open
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column high
+		dataType: double
+		lineageTag: 22ea383b-d9a5-422d-ba41-d561030d11f6
+		summarizeBy: sum
+		sourceColumn: high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low
+		dataType: double
+		lineageTag: fdb400c0-a109-4ec4-938c-966cccf23ba3
+		summarizeBy: sum
+		sourceColumn: low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column close
+		dataType: double
+		lineageTag: 7939d40e-1480-4a38-9c02-565e514287f1
+		summarizeBy: sum
+		sourceColumn: close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume
+		dataType: double
+		lineageTag: 48408360-9989-4b9b-822d-064422258f80
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column traded_value
+		dataType: double
+		lineageTag: f64fabcd-ec34-42ef-9415-7d8b02e1fc0e
+		summarizeBy: sum
+		sourceColumn: traded_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column daily_return
+		dataType: double
+		lineageTag: 048b5770-d8b2-470b-b898-4f0c2014ef73
+		summarizeBy: sum
+		sourceColumn: daily_return
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public v_market_returns' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "boursa"),
+				    public_v_market_returns = Source{[Schema="public",Item="v_market_returns"]}[Data]
+				in
+				    public_v_market_returns
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
