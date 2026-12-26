@@ -89,6 +89,35 @@ table _measures
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: d692ccb2-fc36-40c2-8f86-4d85f7b30ad2
 
+	measure 'Stock Value Last Day' =
+			
+			VAR D = [Last Day]
+			RETURN CALCULATE ( SUM ( Prices[traded_value] ), 'Calendar'[Date] = D )
+		lineageTag: aaf21c63-cc43-4cbd-8af4-4b29bcc4b25d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Day Return' =
+			
+			VAR D = [Last Day]
+			RETURN CALCULATE ( AVERAGE ( Prices[daily_return] ), 'Calendar'[Date] = D )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7cb11cd9-e857-45a3-8cbb-ca1b7e807d67
+
+	measure 'Tile Color' =
+			
+			VAR R = [Last Day Return]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        R > 0.02, "#3F7D00",
+			        R > 0, "#5F9A2B",
+			        R < -0.02, "#CE0C3E",
+			        R < 0, "#DB5475",
+			        "#6B8A90"
+			    )
+		lineageTag: b33c21a0-e054-4781-9942-cbec8b323298
+
 	column Column
 		formatString: 0
 		lineageTag: 1f1361e6-92b5-45ec-9bde-4ec3d7968b78
