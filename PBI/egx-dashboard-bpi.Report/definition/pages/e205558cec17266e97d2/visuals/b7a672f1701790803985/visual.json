@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "b7a672f1701790803985",
   "position": {
-    "x": 150.20185888205262,
-    "y": 139.34389317973557,
-    "z": 1,
-    "height": 133.91491032857704,
-    "width": 325.73897106951171,
-    "tabOrder": 1
+    "x": 224.39795784788583,
+    "y": 12.06440633590784,
+    "z": 1000,
+    "height": 60,
+    "width": 300.40371776410524,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "slicer",
@@ -56,17 +56,10 @@
       "data": [
         {
           "properties": {
-            "startDate": {
-              "expr": {
-                "Literal": {
-                  "Value": "datetime'2026-12-13T00:00:00'"
-                }
-              }
-            },
             "endDate": {
               "expr": {
                 "Literal": {
-                  "Value": "datetime'2026-12-17T00:00:00'"
+                  "Value": "datetime'2026-12-31T00:00:00'"
                 }
               }
             },
@@ -96,51 +89,63 @@
                 "Where": [
                   {
                     "Condition": {
-                      "And": {
+                      "Comparison": {
+                        "ComparisonKind": 3,
                         "Left": {
-                          "Comparison": {
-                            "ComparisonKind": 2,
-                            "Left": {
-                              "Column": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Source": "c"
-                                  }
-                                },
-                                "Property": "Date"
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "c"
                               }
                             },
-                            "Right": {
-                              "Literal": {
-                                "Value": "datetime'2026-12-13T00:00:00'"
-                              }
-                            }
+                            "Property": "Date"
                           }
                         },
                         "Right": {
-                          "Comparison": {
-                            "ComparisonKind": 3,
-                            "Left": {
-                              "Column": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Source": "c"
-                                  }
-                                },
-                                "Property": "Date"
-                              }
-                            },
-                            "Right": {
-                              "Literal": {
-                                "Value": "datetime'2026-12-18T00:00:00'"
-                              }
-                            }
+                          "Literal": {
+                            "Value": "datetime'2027-01-01T00:00:00'"
                           }
                         }
                       }
                     }
                   }
                 ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
               }
             }
           }

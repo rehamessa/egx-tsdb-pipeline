@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "963c5c4979d0253600a9",
+  "position": {
+    "x": 605.63319806257357,
+    "y": 291.95863332896977,
+    "z": 4001,
+    "height": 84.450844351354888,
+    "width": 650.27150150543264,
+    "tabOrder": 4001
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Traded Value Last Day"
+                }
+              },
+              "queryRef": "_measures.Traded Value Last Day",
+              "nativeQueryRef": "Traded Value Last Day"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Best Sector"
+                }
+              },
+              "queryRef": "_measures.Best Sector",
+              "nativeQueryRef": "Best Sector"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Volatility"
+                }
+              },
+              "queryRef": "_measures.Volatility",
+              "nativeQueryRef": "Volatility"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
