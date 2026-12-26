@@ -1,0 +1,45 @@
+table 'Market Daily'
+	lineageTag: d93ee13a-33da-47ab-a109-433e4abffc06
+
+	column trade_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a48255a-7082-419b-9598-f257fe574354
+		summarizeBy: none
+		sourceColumn: trade_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column market_return
+		dataType: double
+		lineageTag: e239d214-84f2-4f48-8213-5e60471e994d
+		summarizeBy: sum
+		sourceColumn: market_return
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column traded_value
+		dataType: double
+		lineageTag: 6a42ef85-c734-4309-8624-c81fb73f1adf
+		summarizeBy: sum
+		sourceColumn: traded_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Market Daily' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "boursa"),
+				    public_v_market_daily = Source{[Schema="public",Item="v_market_daily"]}[Data]
+				in
+				    public_v_market_daily
+
+	changedProperty = Name
+

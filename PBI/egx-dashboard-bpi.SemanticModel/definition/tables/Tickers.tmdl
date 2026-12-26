@@ -1,4 +1,4 @@
-table 'public market_tickers'
+table Tickers
 	lineageTag: a1c9b9b6-665e-482f-a8c8-b60234f17ecb
 
 	column ticker
@@ -25,7 +25,7 @@ table 'public market_tickers'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'public market_tickers' = m
+	partition Tickers = m
 		mode: import
 		source =
 				let
@@ -34,6 +34,8 @@ table 'public market_tickers'
 				    #"Removed Columns" = Table.RemoveColumns(public_market_tickers,{"public.market_prices"})
 				in
 				    #"Removed Columns"
+
+	changedProperty = Name
 
 	annotation PBI_NavigationStepName = Navigation
 

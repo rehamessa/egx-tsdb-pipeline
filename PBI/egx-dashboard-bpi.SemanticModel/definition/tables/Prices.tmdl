@@ -1,4 +1,4 @@
-table 'public v_market_returns'
+table Prices
 	lineageTag: f5fb079f-cabb-4599-993c-4554f2d79907
 
 	column ticker
@@ -90,7 +90,7 @@ table 'public v_market_returns'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	partition 'public v_market_returns' = m
+	partition Prices = m
 		mode: import
 		source =
 				let
@@ -98,6 +98,8 @@ table 'public v_market_returns'
 				    public_v_market_returns = Source{[Schema="public",Item="v_market_returns"]}[Data]
 				in
 				    public_v_market_returns
+
+	changedProperty = Name
 
 	annotation PBI_NavigationStepName = Navigation
 
