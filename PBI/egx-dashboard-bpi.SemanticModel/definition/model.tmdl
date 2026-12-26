@@ -9,12 +9,15 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["public v_market_returns","public market_tickers"]
+annotation PBI_QueryOrder = ["Prices","Tickers","Market Daily"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table 'public v_market_returns'
-ref table 'public market_tickers'
+ref table Prices
+ref table Tickers
+ref table 'Market Daily'
+ref table Calendar
+ref table _measures
 
 ref cultureInfo en-US
 

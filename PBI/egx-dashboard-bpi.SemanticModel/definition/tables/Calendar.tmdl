@@ -1,0 +1,72 @@
+table Calendar
+	lineageTag: ed0d6523-2596-4a34-aa3e-ceb578e60a03
+
+	column Date
+		formatString: Short Date
+		lineageTag: 990c7921-d0d4-4ff5-b576-0c9a3a8492e3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 1d6e08af-ba51-4797-97d1-cc4f20db95ff
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		formatString: 0
+		lineageTag: 4dbe1396-de35-429e-8fc5-8c2f3dec4c2a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 8a4c95f5-f42c-4aae-ba2f-768f65d662c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday No'
+		formatString: 0
+		lineageTag: f3a86f65-43a8-4839-9dc8-8ea62e6f7da8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Weekday No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 1fc029c2-3e1d-4f48-ae27-9357dbbbef61
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: 'Weekday No'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2020, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Month No", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMM" ),
+				    "Weekday No", WEEKDAY ( [Date], 1 ),
+				    "Weekday", FORMAT ( [Date], "dddd" )
+				)
+
+	annotation PBI_Id = d64654b444d44e07ac124876dc8f2247
+

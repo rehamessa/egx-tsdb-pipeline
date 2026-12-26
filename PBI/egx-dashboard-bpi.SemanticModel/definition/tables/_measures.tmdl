@@ -1,0 +1,40 @@
+table _measures
+	lineageTag: d96413d7-ff95-4620-80ea-3495b6db245d
+
+	measure 'Market Return' =
+			
+			PRODUCTX ( 'Market Daily', 1 + 'Market Daily'[market_return] ) - 1
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 829ab0fb-c295-4bc6-8e07-3f1325199db9
+
+	measure 'Market Growth' =
+			
+			VAR ThisDay = MAX ( 'Market Daily'[trade_date] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ThisDay ),
+			        CALCULATE (
+			            [Market Return],
+			            FILTER ( ALLSELECTED ( 'Calendar' ), 'Calendar'[Date] <= ThisDay )
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 315ff602-96fe-4d7a-91fd-3d5dd863416d
+
+	column Column
+		formatString: 0
+		lineageTag: 1f1361e6-92b5-45ec-9bde-4ec3d7968b78
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 8431c6e324764b008de72fa428b3c18f
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

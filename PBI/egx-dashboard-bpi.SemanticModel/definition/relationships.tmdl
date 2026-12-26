@@ -1,4 +1,13 @@
 relationship AutoDetected_085656a2-80c7-47f9-8003-3bf0b4d7ed34
-	fromColumn: 'public v_market_returns'.ticker
-	toColumn: 'public market_tickers'.ticker
+	fromColumn: Prices.ticker
+	toColumn: Tickers.ticker
+
+relationship 2a4da7cb-9df5-6406-eaa9-60e680666b75
+	fromColumn: Prices.trade_date
+	toColumn: Calendar.Date
+
+relationship 3e1380a9-d565-3b52-0820-b37a88078405
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Market Daily'.trade_date
+	toColumn: Calendar.Date
 

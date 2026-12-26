@@ -1,0 +1,86 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 68,
+            "y": 350
+          },
+          "nodeIndex": "Tickers",
+          "nodeLineageTag": "a1c9b9b6-665e-482f-a8c8-b60234f17ecb",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 61,
+            "y": 0
+          },
+          "nodeIndex": "Prices",
+          "nodeLineageTag": "f5fb079f-cabb-4599-993c-4554f2d79907",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 353,
+            "y": 0
+          },
+          "nodeIndex": "Market Daily",
+          "nodeLineageTag": "d93ee13a-33da-47ab-a109-433e4abffc06",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 499.59999752044678,
+            "y": 217
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "ed0d6523-2596-4a34-aa3e-ceb578e60a03",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 722.59999752044678,
+            "y": 151
+          },
+          "nodeIndex": "_measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

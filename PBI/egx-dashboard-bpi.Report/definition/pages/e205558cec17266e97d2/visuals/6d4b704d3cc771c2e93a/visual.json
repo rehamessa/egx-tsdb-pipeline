@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6d4b704d3cc771c2e93a",
+  "position": {
+    "x": 312.86554213638419,
+    "y": 358.14871270875557,
+    "z": 0,
+    "height": 539.28139499824113,
+    "width": 911.83838925275131,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Market Return"
+                }
+              },
+              "queryRef": "_measures.Market Return",
+              "nativeQueryRef": "Market Return"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Market Growth"
+                }
+              },
+              "queryRef": "_measures.Market Growth",
+              "nativeQueryRef": "Market Growth"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e7b43fd3ce846125b0e3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Market Return"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "88c51cf60021db70bb90",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Market Growth"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
