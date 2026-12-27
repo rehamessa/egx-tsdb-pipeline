@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "29fa0aaaa3826427b5aa",
+  "position": {
+    "x": 811.93454640659763,
+    "y": 392.09320591700481,
+    "z": 6002,
+    "height": 309,
+    "width": 445,
+    "tabOrder": 6002
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickers"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "Tickers.ticker",
+              "nativeQueryRef": "ticker"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickers"
+                    }
+                  },
+                  "Property": "sector"
+                }
+              },
+              "queryRef": "Tickers.sector",
+              "nativeQueryRef": "sector"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Stock Return"
+                }
+              },
+              "queryRef": "_measures.Stock Return",
+              "nativeQueryRef": "Stock Return"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Tickers"
+                  }
+                },
+                "Property": "ticker"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"data\": { \"name\": \"dataset\" },\r\n  \"transform\": [\r\n    {\r\n      \"joinaggregate\": [\r\n        { \"op\": \"mean\", \"field\": \"Stock Return\", \"as\": \"Sector Average\" }\r\n      ],\r\n      \"groupby\": [\"sector\"]\r\n    }\r\n  ],\r\n  \"encoding\": {\r\n    \"y\": {\r\n      \"field\": \"sector\",\r\n      \"type\": \"nominal\",\r\n      \"title\": null,\r\n      \"sort\": { \"field\": \"Sector Average\", \"op\": \"max\", \"order\": \"descending\" }\r\n    }\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"mark\": { \"type\": \"circle\", \"size\": 60, \"opacity\": 0.75, \"color\": \"#9FC0C4\" },\r\n      \"encoding\": {\r\n        \"x\": {\r\n          \"field\": \"Stock Return\",\r\n          \"type\": \"quantitative\",\r\n          \"title\": \"Dot = stock, line = sector average\",\r\n          \"axis\": { \"format\": \"+.0%\", \"tickCount\": 5 }\r\n        },\r\n        \"tooltip\": [\r\n          { \"field\": \"ticker\", \"title\": \"Stock\" },\r\n          { \"field\": \"Stock Return\", \"type\": \"quantitative\", \"format\": \"+.1%\" }\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"tick\", \"thickness\": 4, \"size\": 16, \"color\": \"#3F7D00\" },\r\n      \"encoding\": {\r\n        \"x\": { \"aggregate\": \"mean\", \"field\": \"Stock Return\", \"type\": \"quantitative\" }\r\n      }\r\n    }\r\n  ],\r\n  \"config\": {\r\n    \"font\": \"Segoe UI\",\r\n    \"view\": { \"stroke\": null },\r\n    \"axis\": { \"labelColor\": \"#4F7178\", \"gridColor\": \"#D8E6EC\", \"domain\": false, \"ticks\": false }\r\n  }\r\n}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"ticker\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"sector\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Stock Return\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "249D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "411D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Telecom''s lead is just one stock'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

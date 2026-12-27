@@ -79,9 +79,14 @@ table _measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Best Sector' =
+	measure 'Best Sector (2+ stocks)' =
 			
-			VAR Top1 = TOPN ( 1, VALUES ( Tickers[sector] ), [Sector Return], DESC )
+			VAR BigSectors =
+			    FILTER (
+			        VALUES ( Tickers[sector] ),
+			        CALCULATE ( COUNTROWS ( Tickers ) ) >= 2
+			    )
+			VAR Top1 = TOPN ( 1, BigSectors, [Sector Return], DESC )
 			RETURN MAXX ( Top1, Tickers[sector] )
 		lineageTag: ba086688-f3a8-426b-a6b5-2a4a53ce16ad
 
@@ -93,9 +98,8 @@ table _measures
 			
 			VAR D = [Last Day]
 			RETURN CALCULATE ( SUM ( Prices[traded_value] ), 'Calendar'[Date] = D )
+		formatString: 0
 		lineageTag: aaf21c63-cc43-4cbd-8af4-4b29bcc4b25d
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Last Day Return' =
 			
@@ -117,6 +121,13 @@ table _measures
 			        "#6B8A90"
 			    )
 		lineageTag: b33c21a0-e054-4781-9942-cbec8b323298
+
+	measure 'Last Close' =
+			
+			VAR D = [Last Day]
+			RETURN CALCULATE ( AVERAGE ( Prices[close] ), 'Calendar'[Date] = D )
+		formatString: 0.00
+		lineageTag: 53033f6a-1f52-40c6-95b1-ca600133938f
 
 	column Column
 		formatString: 0

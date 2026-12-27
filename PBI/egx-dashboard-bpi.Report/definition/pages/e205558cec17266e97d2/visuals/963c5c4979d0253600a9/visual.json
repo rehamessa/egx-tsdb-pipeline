@@ -4,10 +4,10 @@
   "position": {
     "x": 336,
     "y": 292,
-    "z": 4001,
+    "z": 5000,
     "height": 84.450844351354888,
     "width": 920,
-    "tabOrder": 4001
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -37,11 +37,11 @@
                       "Entity": "_measures"
                     }
                   },
-                  "Property": "Best Sector"
+                  "Property": "Best Sector (2+ stocks)"
                 }
               },
               "queryRef": "_measures.Best Sector",
-              "nativeQueryRef": "Best Sector"
+              "nativeQueryRef": "Best Sector (2+ stocks)"
             },
             {
               "field": {
