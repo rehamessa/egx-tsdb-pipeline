@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "124af4e68c03903c98c2",
+  "position": {
+    "x": 424.667103023956,
+    "y": 472.92472836758736,
+    "z": 6000,
+    "height": 240.08168608456603,
+    "width": 840.88912161277653,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prices"
+                    }
+                  },
+                  "Property": "low"
+                }
+              },
+              "queryRef": "Sum(Prices.low)",
+              "nativeQueryRef": "low"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prices"
+                    }
+                  },
+                  "Property": "high"
+                }
+              },
+              "queryRef": "Sum(Prices.high)",
+              "nativeQueryRef": "high"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prices"
+                    }
+                  },
+                  "Property": "open"
+                }
+              },
+              "queryRef": "Sum(Prices.open)",
+              "nativeQueryRef": "open"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prices"
+                    }
+                  },
+                  "Property": "close"
+                }
+              },
+              "queryRef": "Sum(Prices.close)",
+              "nativeQueryRef": "close"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prices"
+                    }
+                  },
+                  "Property": "trade_date"
+                }
+              },
+              "queryRef": "Prices.trade_date",
+              "nativeQueryRef": "trade_date"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Prices"
+                  }
+                },
+                "Property": "low"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"data\": { \"name\": \"dataset\" },\r\n  \"transform\": [\r\n    {\r\n      \"window\": [{ \"op\": \"row_number\", \"as\": \"Days Ago\" }],\r\n      \"sort\": [{ \"field\": \"trade_date\", \"order\": \"descending\" }]\r\n    },\r\n    { \"filter\": \"datum[''Days Ago''] <= 60\" },\r\n    { \"calculate\": \"datum.close >= datum.open ? ''Up'' : ''Down''\", \"as\": \"Move\" }\r\n  ],\r\n  \"encoding\": {\r\n    \"x\": {\r\n      \"field\": \"trade_date\",\r\n      \"type\": \"ordinal\",\r\n      \"title\": null,\r\n      \"axis\": {\r\n        \"format\": \"%d %b\",\r\n        \"formatType\": \"time\",\r\n        \"labelAngle\": 0,\r\n        \"labelOverlap\": \"greedy\",\r\n        \"labelSeparation\": 30,\r\n        \"grid\": false\r\n      }\r\n    },\r\n    \"color\": {\r\n      \"field\": \"Move\",\r\n      \"type\": \"nominal\",\r\n      \"legend\": null,\r\n      \"scale\": { \"domain\": [\"Up\", \"Down\"], \"range\": [\"#3F7D00\", \"#CE0C3E\"] }\r\n    },\r\n    \"tooltip\": [\r\n      { \"field\": \"trade_date\", \"type\": \"temporal\", \"title\": \"Date\", \"format\": \"%d %b %Y\" },\r\n      { \"field\": \"open\", \"type\": \"quantitative\", \"title\": \"Open\", \"format\": \",.2f\" },\r\n      { \"field\": \"high\", \"type\": \"quantitative\", \"title\": \"High\", \"format\": \",.2f\" },\r\n      { \"field\": \"low\", \"type\": \"quantitative\", \"title\": \"Low\", \"format\": \",.2f\" },\r\n      { \"field\": \"close\", \"type\": \"quantitative\", \"title\": \"Close\", \"format\": \",.2f\" }\r\n    ]\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"mark\": { \"type\": \"rule\" },\r\n      \"encoding\": {\r\n        \"y\": {\r\n          \"field\": \"low\",\r\n          \"type\": \"quantitative\",\r\n          \"title\": \"EGP\",\r\n          \"scale\": { \"zero\": false },\r\n          \"axis\": { \"tickCount\": 4 }\r\n        },\r\n        \"y2\": { \"field\": \"high\" }\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"bar\", \"width\": { \"band\": 0.65 } },\r\n      \"encoding\": {\r\n        \"y\": { \"field\": \"open\", \"type\": \"quantitative\" },\r\n        \"y2\": { \"field\": \"close\" }\r\n      }\r\n    }\r\n  ],\r\n  \"config\": {\r\n    \"font\": \"Segoe UI\",\r\n    \"view\": { \"stroke\": null },\r\n    \"axis\": { \"labelColor\": \"#4F7178\", \"titleColor\": \"#4F7178\", \"gridColor\": \"#D8E6EC\", \"domain\": false, \"ticks\": false }\r\n  }\r\n}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"ticker\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"sector\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Stock Return\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "807D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Last 60 trading days'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
