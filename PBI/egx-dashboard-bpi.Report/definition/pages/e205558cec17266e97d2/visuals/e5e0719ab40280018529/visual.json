@@ -4,10 +4,10 @@
   "position": {
     "x": 430.6993061919099,
     "y": 392.09320591700481,
-    "z": 6001,
+    "z": 7000,
     "height": 308.84880219924071,
     "width": 372.79015577955226,
-    "tabOrder": 6001
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "tableEx",
@@ -375,48 +375,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "bbfac2191a6d1b886cc0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Last Close"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a7e1cce099e3ac831594",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Last Day Return"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4c6e386f40e933da3bc5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Stock Value Last Day"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

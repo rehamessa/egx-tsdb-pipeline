@@ -11,7 +11,7 @@ table Prices
 
 	column trade_date
 		dataType: dateTime
-		formatString: Long Date
+		formatString: Short Date
 		lineageTag: 0fa33ece-b9bf-4ad3-b3da-3bd9398e7611
 		summarizeBy: none
 		sourceColumn: trade_date
