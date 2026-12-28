@@ -172,51 +172,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9be4476016dd407a60b4",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Tickers"
-              }
-            },
-            "Property": "ticker"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c9e59a33c086382474cb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Last Day Return"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ae5549d61db90000bbd6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Stock Value Last Day"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

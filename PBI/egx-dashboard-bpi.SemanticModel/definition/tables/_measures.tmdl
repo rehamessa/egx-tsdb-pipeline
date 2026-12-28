@@ -129,6 +129,77 @@ table _measures
 		formatString: 0.00
 		lineageTag: 53033f6a-1f52-40c6-95b1-ca600133938f
 
+	measure 'MA 50' =
+			
+			VAR D = MAX ( Prices[trade_date] )
+			VAR Last50 =
+			    CALCULATETABLE (
+			        TOPN ( 50, VALUES ( Prices[trade_date] ), Prices[trade_date], DESC ),
+			        'Calendar'[Date] <= D
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( D ) && COUNTROWS ( Last50 ) = 50,
+			        CALCULATE ( AVERAGE ( Prices[close] ), Last50, REMOVEFILTERS ( 'Calendar' ) )
+			    )
+		lineageTag: 7b87df80-d783-4d36-8afd-e24ae0329a77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High 52W' =
+			
+			CALCULATE (
+			    MAX ( Prices[high] ),
+			    DATESINPERIOD ( 'Calendar'[Date], [Last Day], -12, MONTH )
+			)
+		lineageTag: ef0d34e7-7247-4b5c-a40f-40b24261154e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Low 52W' =
+			
+			CALCULATE (
+			    MIN ( Prices[low] ),
+			    DATESINPERIOD ( 'Calendar'[Date], [Last Day], -12, MONTH )
+			)
+		lineageTag: 19c8e867-44f2-4985-942d-7f7be4bded24
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock HTML' =
+			
+			VAR Price = [Last Close]
+			VAR Share = DIVIDE ( Price - [Low 52W], [High 52W] - [Low 52W] )
+			RETURN
+			        "<div style='font-family:Segoe UI; color:white; font-size:13px;'>"
+			        & "<div style='font-size:15px; font-weight:600;'>Price within its 52-week range</div>"
+			        & "<div style='background:#D8E6EC; height:12px; border-radius:6px; margin:18px 0 8px 0;'>"
+			        & "<div style='background:#008C80; height:12px; border-radius:6px; width:" & FORMAT ( 100 * Share, "0" ) & "%;'></div>"
+			        & "</div>"
+			        & "<div style='display:flex; justify-content:space-between;'>"
+			        & "<span>Low " & FORMAT ( [Low 52W], "0.00" ) & "</span>"
+			        & "<span>High " & FORMAT ( [High 52W], "0.00" ) & "</span>"
+			        & "</div>"
+			        & "<div style='margin-top:14px;'>Now <b>" & FORMAT ( Price, "0.00" ) & "</b>, "
+			        & "<b>" & FORMAT ( 1 - DIVIDE ( Price, [High 52W] ), "0.0%" ) & "</b> below the high</div>"
+			        & "</div>"
+		lineageTag: b9029e45-33f4-4308-b6a4-74cbbb552907
+
+	measure 'Monthly Return' =
+			
+			AVERAGEX (
+			    FILTER (
+			        VALUES ( 'Calendar'[Year] ),
+			        NOT ISEMPTY ( CALCULATETABLE ( Prices ) )
+			    ),
+			    [Stock Return]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: da0cca07-fd3b-4759-bdce-6fe136f57c4d
+
+	measure 'Month Color' = IF ( [Monthly Return] < 0, "#CE0C3E", "#3F7D00" )
+		lineageTag: 28559096-191a-4104-ad24-6f0285a516d7
+
 	column Column
 		formatString: 0
 		lineageTag: 1f1361e6-92b5-45ec-9bde-4ec3d7968b78

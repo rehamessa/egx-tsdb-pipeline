@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "0ba4cd6d004a18cd0773",
   "position": {
-    "x": 24,
-    "y": 88,
+    "x": 0,
+    "y": 86.863725618536449,
     "z": 2000,
     "height": 172,
     "width": 300,
@@ -28,6 +28,24 @@
               },
               "queryRef": "_measures.Market HTML",
               "nativeQueryRef": "Market HTML"
+            }
+          ]
+        },
+        "sampling": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Stock HTML"
+                }
+              },
+              "queryRef": "_measures.Stock HTML",
+              "nativeQueryRef": "Stock HTML"
             }
           ]
         }
