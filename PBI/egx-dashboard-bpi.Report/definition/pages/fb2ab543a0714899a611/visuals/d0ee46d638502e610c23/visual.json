@@ -4,10 +4,10 @@
   "position": {
     "x": 424.46946042262152,
     "y": 290.73901207540882,
-    "z": 9001,
+    "z": 7000,
     "height": 167.69524806911897,
     "width": 840.88912161277653,
-    "tabOrder": 9001
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -200,25 +200,6 @@
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "55d313c01bd705ab1500",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Prices"
-                  }
-                },
-                "Property": "volume"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
       {
         "name": "efe26a8212304368ac06",
         "field": {

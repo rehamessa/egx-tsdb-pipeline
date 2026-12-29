@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "76e546ed441e30cb16e0",
   "position": {
-    "x": 18.304866408805896,
-    "y": 383.64812148186934,
+    "x": 24,
+    "y": 204,
     "z": 5000,
-    "height": 332.9776148710564,
-    "width": 389.68032464982326,
+    "height": 226,
+    "width": 608,
     "tabOrder": 5000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendar"
+                      "Entity": "Liquidity Tests"
                     }
                   },
-                  "Property": "Month"
+                  "Property": "event_label"
                 }
               },
-              "queryRef": "Calendar.Month",
-              "nativeQueryRef": "Month",
+              "queryRef": "Liquidity Tests.event_label",
+              "nativeQueryRef": "event_label",
               "active": true
             }
           ]
@@ -60,14 +60,32 @@
                       "Entity": "_measures"
                     }
                   },
-                  "Property": "Monthly Return"
+                  "Property": "Event Change"
                 }
               },
-              "queryRef": "_measures.Monthly Return",
-              "nativeQueryRef": "Monthly Return"
+              "queryRef": "_measures.Event Change",
+              "nativeQueryRef": "Event Change"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_measures"
+                  }
+                },
+                "Property": "Event Change"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -84,7 +102,7 @@
                           "Entity": "_measures"
                         }
                       },
-                      "Property": "Month Color"
+                      "Property": "Event Color"
                     }
                   }
                 }
@@ -130,7 +148,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average return by month since 2020.'"
+                  "Value": "'Only the quarter-close drop is proven'"
                 }
               }
             },

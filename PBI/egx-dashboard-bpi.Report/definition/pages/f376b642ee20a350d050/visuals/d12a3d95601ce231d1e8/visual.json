@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "d12a3d95601ce231d1e8",
   "position": {
-    "x": 0,
-    "y": 86.863725618536449,
+    "x": 24,
+    "y": 92,
     "z": 2000,
-    "height": 183.37897630579917,
-    "width": 319.70676790155778,
+    "height": 96,
+    "width": 1232,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_measures"
                     }
                   },
-                  "Property": "Stock HTML"
+                  "Property": "Liquidity HTML"
                 }
               },
-              "queryRef": "_measures.Stock HTML",
-              "nativeQueryRef": "Stock HTML"
+              "queryRef": "_measures.Liquidity HTML",
+              "nativeQueryRef": "Liquidity HTML"
             }
           ]
         }

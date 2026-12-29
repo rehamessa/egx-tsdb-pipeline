@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "69ac20f97902dc2bad31",
   "position": {
-    "x": 424.46946042262152,
-    "y": 290.73901207540882,
+    "x": 648,
+    "y": 204,
     "z": 8000,
-    "height": 167.69524806911897,
-    "width": 840.88912161277653,
+    "height": 226,
+    "width": 608,
     "tabOrder": 8000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Prices"
+                      "Entity": "Liquidity Profile"
                     }
                   },
-                  "Property": "trade_date"
+                  "Property": "day_offset"
                 }
               },
-              "queryRef": "Prices.trade_date",
-              "nativeQueryRef": "trade_date",
+              "queryRef": "Liquidity Profile.day_offset",
+              "nativeQueryRef": "day_offset",
               "active": true
             }
           ]
@@ -36,22 +36,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Prices"
-                        }
-                      },
-                      "Property": "volume"
+                    "SourceRef": {
+                      "Entity": "_measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Liquidity Level"
                 }
               },
-              "queryRef": "Sum(Prices.volume)",
-              "nativeQueryRef": "Sum of volume"
+              "queryRef": "_measures.Liquidity Level",
+              "nativeQueryRef": "Liquidity Level"
             }
           ]
         }
@@ -60,53 +55,22 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Prices"
+                    "Entity": "_measures"
                   }
                 },
-                "Property": "trade_date"
+                "Property": "Liquidity Level"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": true
       }
     },
     "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_measures"
-                        }
-                      },
-                      "Property": "Month Color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {
@@ -159,6 +123,86 @@
             }
           }
         }
+      ],
+      "xAxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'X-Axis Constant Line 1'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "1"
+          }
+        }
+      ],
+      "y1AxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Y-Axis Constant Line 1'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.08D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "1"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -168,7 +212,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Shares traded per day'"
+                  "Value": "'Trading level around the event (day 0 = first session)'"
                 }
               }
             },
@@ -299,7 +343,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       }
     ]
   }

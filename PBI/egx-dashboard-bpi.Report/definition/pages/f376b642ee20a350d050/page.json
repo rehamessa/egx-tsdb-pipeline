@@ -14,7 +14,7 @@
               "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'background-tall.png'"
+                    "Value": "'background-short.png'"
                   }
                 }
               },
@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "background-tall5219522825579791.png"
+                    "ItemName": "background-short029051488971284845.png"
                   }
                 }
               },
@@ -39,5 +39,17 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "dcabfdc470500453d0dd",
+      "target": "76e546ed441e30cb16e0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dcabfdc470500453d0dd",
+      "target": "124af4e68c03903c98c2",
+      "type": "NoFilter"
+    }
+  ]
 }

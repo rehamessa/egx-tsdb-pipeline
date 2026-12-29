@@ -1,0 +1,107 @@
+table 'Liquidity Tests'
+	lineageTag: 7da45cd5-2db9-46be-8a8a-407ea5fa1937
+
+	column event_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a6596ca-17e1-41e2-b008-6ef9d607c903
+		summarizeBy: sum
+		sourceColumn: event_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_label
+		dataType: string
+		lineageTag: 11420bb0-0265-4e77-8083-d8cd632eb526
+		summarizeBy: none
+		sourceColumn: event_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column events
+		dataType: int64
+		formatString: 0
+		lineageTag: a01bf7be-ea85-4e14-b7f3-6fbd55003e9d
+		summarizeBy: sum
+		sourceColumn: events
+
+		annotation SummarizationSetBy = Automatic
+
+	column events_below
+		dataType: int64
+		formatString: 0
+		lineageTag: fa9f40ae-5c1e-4d20-b9b3-59361d20cb61
+		summarizeBy: sum
+		sourceColumn: events_below
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_ratio
+		dataType: double
+		lineageTag: bb3519c1-1321-4106-8f2d-320eab042d16
+		summarizeBy: sum
+		sourceColumn: avg_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column normal_ratio
+		dataType: double
+		lineageTag: 600ae039-1baf-4be4-b124-2b53550e028b
+		summarizeBy: sum
+		sourceColumn: normal_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column change_pct
+		dataType: double
+		lineageTag: 26e87ca7-afba-440b-8b60-f5a8c66afba5
+		summarizeBy: sum
+		sourceColumn: change_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_value
+		dataType: double
+		lineageTag: 161b4de7-fd7b-4880-9fae-1dbfa3024cac
+		summarizeBy: sum
+		sourceColumn: p_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_corrected
+		dataType: double
+		lineageTag: 0f709aaf-e3a6-40bd-b0a7-3bdf49170913
+		summarizeBy: sum
+		sourceColumn: p_corrected
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column verdict
+		dataType: string
+		lineageTag: 44095b7e-3019-43ac-a949-1b3e5d1babf0
+		summarizeBy: none
+		sourceColumn: verdict
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Liquidity Tests' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "boursa"),
+				    pbi_liquidity_tests = Source{[Schema="pbi",Item="liquidity_tests"]}[Data]
+				in
+				    pbi_liquidity_tests
+
+	changedProperty = Name
+

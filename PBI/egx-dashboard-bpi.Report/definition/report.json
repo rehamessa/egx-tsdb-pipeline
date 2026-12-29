@@ -69,6 +69,11 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "background-short029051488971284845.png",
+          "path": "background-short029051488971284845.png",
+          "type": "Image"
+        },
+        {
           "name": "background-tall5219522825579791.png",
           "path": "background-tall5219522825579791.png",
           "type": "Image"

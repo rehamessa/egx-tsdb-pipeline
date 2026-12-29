@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "124af4e68c03903c98c2",
   "position": {
-    "x": 424.667103023956,
-    "y": 472.92472836758736,
+    "x": 24.12881267181568,
+    "y": 446,
     "z": 6000,
-    "height": 240.08168608456603,
-    "width": 840.88912161277653,
+    "height": 248,
+    "width": 1231.7758868961905,
     "tabOrder": 6000
   },
   "visual": {
@@ -20,70 +20,56 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Prices"
+                      "Entity": "Liquidity Events"
                     }
                   },
-                  "Property": "low"
+                  "Property": "event_date"
                 }
               },
-              "queryRef": "Sum(Prices.low)",
-              "nativeQueryRef": "low"
+              "queryRef": "Liquidity Events.event_date",
+              "nativeQueryRef": "event_date"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Prices"
+                      "Entity": "Liquidity Events"
                     }
                   },
-                  "Property": "high"
+                  "Property": "event_label"
                 }
               },
-              "queryRef": "Sum(Prices.high)",
-              "nativeQueryRef": "high"
+              "queryRef": "Liquidity Events.event_label",
+              "nativeQueryRef": "event_label"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Prices"
+                      "Entity": "Liquidity Events"
                     }
                   },
-                  "Property": "open"
+                  "Property": "event_year"
                 }
               },
-              "queryRef": "Sum(Prices.open)",
-              "nativeQueryRef": "open"
+              "queryRef": "Sum(Liquidity Events.event_year)",
+              "nativeQueryRef": "event_year"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Prices"
+                      "Entity": "Liquidity Events"
                     }
                   },
-                  "Property": "close"
+                  "Property": "ratio_before"
                 }
               },
-              "queryRef": "Sum(Prices.close)",
-              "nativeQueryRef": "close"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Prices"
-                    }
-                  },
-                  "Property": "trade_date"
-                }
-              },
-              "queryRef": "Prices.trade_date",
-              "nativeQueryRef": "trade_date"
+              "queryRef": "Sum(Liquidity Events.ratio_before)",
+              "nativeQueryRef": "ratio_before"
             }
           ]
         }
@@ -95,10 +81,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Prices"
+                    "Entity": "Liquidity Events"
                   }
                 },
-                "Property": "low"
+                "Property": "event_date"
               }
             },
             "direction": "Ascending"
@@ -114,7 +100,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\r\n  \"data\": { \"name\": \"dataset\" },\r\n  \"transform\": [\r\n    {\r\n      \"window\": [{ \"op\": \"row_number\", \"as\": \"Days Ago\" }],\r\n      \"sort\": [{ \"field\": \"trade_date\", \"order\": \"descending\" }]\r\n    },\r\n    { \"filter\": \"datum[''Days Ago''] <= 60\" },\r\n    { \"calculate\": \"datum.close >= datum.open ? ''Up'' : ''Down''\", \"as\": \"Move\" }\r\n  ],\r\n  \"encoding\": {\r\n    \"x\": {\r\n      \"field\": \"trade_date\",\r\n      \"type\": \"ordinal\",\r\n      \"title\": null,\r\n      \"axis\": {\r\n        \"format\": \"%d %b\",\r\n        \"formatType\": \"time\",\r\n        \"labelAngle\": 0,\r\n        \"labelOverlap\": \"greedy\",\r\n        \"labelSeparation\": 30,\r\n        \"grid\": false\r\n      }\r\n    },\r\n    \"color\": {\r\n      \"field\": \"Move\",\r\n      \"type\": \"nominal\",\r\n      \"legend\": null,\r\n      \"scale\": { \"domain\": [\"Up\", \"Down\"], \"range\": [\"#3F7D00\", \"#CE0C3E\"] }\r\n    },\r\n    \"tooltip\": [\r\n      { \"field\": \"trade_date\", \"type\": \"temporal\", \"title\": \"Date\", \"format\": \"%d %b %Y\" },\r\n      { \"field\": \"open\", \"type\": \"quantitative\", \"title\": \"Open\", \"format\": \",.2f\" },\r\n      { \"field\": \"high\", \"type\": \"quantitative\", \"title\": \"High\", \"format\": \",.2f\" },\r\n      { \"field\": \"low\", \"type\": \"quantitative\", \"title\": \"Low\", \"format\": \",.2f\" },\r\n      { \"field\": \"close\", \"type\": \"quantitative\", \"title\": \"Close\", \"format\": \",.2f\" }\r\n    ]\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"mark\": { \"type\": \"rule\" },\r\n      \"encoding\": {\r\n        \"y\": {\r\n          \"field\": \"low\",\r\n          \"type\": \"quantitative\",\r\n          \"title\": \"EGP\",\r\n          \"scale\": { \"zero\": false },\r\n          \"axis\": { \"tickCount\": 4 }\r\n        },\r\n        \"y2\": { \"field\": \"high\" }\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"bar\", \"width\": { \"band\": 0.65 } },\r\n      \"encoding\": {\r\n        \"y\": { \"field\": \"open\", \"type\": \"quantitative\" },\r\n        \"y2\": { \"field\": \"close\" }\r\n      }\r\n    }\r\n  ],\r\n  \"config\": {\r\n    \"font\": \"Segoe UI\",\r\n    \"view\": { \"stroke\": null },\r\n    \"axis\": { \"labelColor\": \"#4F7178\", \"titleColor\": \"#4F7178\", \"gridColor\": \"#D8E6EC\", \"domain\": false, \"ticks\": false }\r\n  }\r\n}'"
+                  "Value": "'{\r\n  \"data\": { \"name\": \"dataset\" },\r\n  \"encoding\": {\r\n    \"y\": {\r\n      \"field\": \"event_label\",\r\n      \"type\": \"nominal\",\r\n      \"title\": null,\r\n      \"sort\": [\"Ramadan\", \"Eid al-Fitr\", \"Eid al-Adha\", \"Quarter close\"]\r\n    }\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"data\": { \"values\": [{ \"normal\": 1.08 }] },\r\n      \"mark\": { \"type\": \"rule\", \"color\": \"#4F7178\", \"strokeDash\": [4, 3] },\r\n      \"encoding\": {\r\n        \"x\": { \"field\": \"normal\", \"type\": \"quantitative\" },\r\n        \"y\": null\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"circle\", \"size\": 90, \"opacity\": 0.6, \"color\": \"#008C80\" },\r\n      \"encoding\": {\r\n        \"x\": {\r\n          \"field\": \"ratio_before\",\r\n          \"type\": \"quantitative\",\r\n          \"title\": \"Trading level in the 5 days before (dashed = normal)\",\r\n          \"scale\": { \"zero\": false },\r\n          \"axis\": { \"format\": \".0%\" }\r\n        },\r\n        \"tooltip\": [\r\n          { \"field\": \"event_label\", \"title\": \"Event\" },\r\n          { \"field\": \"event_year\", \"title\": \"Year\" },\r\n          { \"field\": \"ratio_before\", \"type\": \"quantitative\", \"title\": \"Level\", \"format\": \".0%\" }\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"tick\", \"thickness\": 4, \"size\": 26, \"color\": \"#FF5E00\" },\r\n      \"encoding\": {\r\n        \"x\": { \"aggregate\": \"mean\", \"field\": \"ratio_before\", \"type\": \"quantitative\" }\r\n      }\r\n    },\r\n    {\r\n      \"transform\": [{ \"filter\": \"datum.ratio_before > 1.8\" }],\r\n      \"mark\": { \"type\": \"text\", \"dy\": -13, \"color\": \"#003037\" },\r\n      \"encoding\": {\r\n        \"x\": { \"field\": \"ratio_before\", \"type\": \"quantitative\" },\r\n        \"text\": { \"field\": \"event_year\" }\r\n      }\r\n    }\r\n  ],\r\n  \"config\": { \"font\": \"Segoe UI\", \"view\": { \"stroke\": null } }\r\n}'"
                 }
               }
             },
@@ -155,14 +141,14 @@
             "viewportHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "180D"
+                  "Value": "188D"
                 }
               }
             },
             "viewportWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "807D"
+                  "Value": "1198D"
                 }
               }
             }
@@ -190,7 +176,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Last 60 trading days'"
+                  "Value": "'One year lifts the Ramadan average'"
                 }
               }
             },

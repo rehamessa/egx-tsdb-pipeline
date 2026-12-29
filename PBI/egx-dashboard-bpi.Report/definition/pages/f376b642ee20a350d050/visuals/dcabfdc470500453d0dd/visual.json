@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "ad57a62e44eb499ae5c9",
+  "name": "dcabfdc470500453d0dd",
   "position": {
-    "x": 451.20879696295322,
-    "y": 12.06440633590784,
-    "z": 7000,
-    "height": 60.3220316795392,
-    "width": 166.4888074355282,
-    "tabOrder": 7000
+    "x": 162.86948553475585,
+    "y": 19.303050137452544,
+    "z": 8001,
+    "height": 38.606100274905089,
+    "width": 489.8148972378583,
+    "tabOrder": 8001
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "advancedSlicerVisual",
     "query": {
       "queryState": {
         "Values": {
@@ -20,15 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Tickers"
+                      "Entity": "Liquidity Tests"
                     }
                   },
-                  "Property": "ticker"
+                  "Property": "event_label"
                 }
               },
-              "queryRef": "Tickers.ticker",
-              "nativeQueryRef": "ticker",
-              "active": true
+              "queryRef": "Liquidity Tests.event_label",
+              "nativeQueryRef": "event_label"
             }
           ]
         }
@@ -40,22 +39,7 @@
     "objects": {
       "data": [
         {
-          "properties": {
-            "endDate": {
-              "expr": {
-                "Literal": {
-                  "Value": "datetime'2026-12-31T00:00:00'"
-                }
-              }
-            },
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "general": [
@@ -66,8 +50,8 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "t",
-                    "Entity": "Tickers",
+                    "Name": "l",
+                    "Entity": "Liquidity Tests",
                     "Type": 0
                   }
                 ],
@@ -80,10 +64,10 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "t"
+                                  "Source": "l"
                                 }
                               },
-                              "Property": "ticker"
+                              "Property": "event_label"
                             }
                           }
                         ],
@@ -91,7 +75,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'COMI.CA'"
+                                "Value": "'Quarter close'"
                               }
                             }
                           ]
@@ -105,65 +89,20 @@
           }
         }
       ],
-      "header": [
+      "layout": [
         {
           "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 3,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "items": [
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
                 }
               }
             },
-            "background": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#003037'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropdown": [
-        {
-          "properties": {
-            "borderColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": -0.5
-                    }
-                  }
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
                 }
               }
             }
@@ -175,17 +114,17 @@
       "padding": [
         {
           "properties": {
-            "top": {
+            "left": {
               "expr": {
                 "Literal": {
                   "Value": "0D"
                 }
               }
             },
-            "left": {
+            "right": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "0D"
                 }
               }
             },
@@ -196,7 +135,7 @@
                 }
               }
             },
-            "right": {
+            "top": {
               "expr": {
                 "Literal": {
                   "Value": "0D"
@@ -232,6 +171,19 @@
         }
       ],
       "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
         {
           "properties": {
             "show": {

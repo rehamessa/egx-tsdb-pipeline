@@ -4,10 +4,10 @@
   "position": {
     "x": 424.667103023956,
     "y": 472.92472836758736,
-    "z": 8000,
+    "z": 5000,
     "height": 240.08168608456603,
     "width": 840.88912161277653,
-    "tabOrder": 8000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
@@ -206,79 +206,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ade5fc55ce014a25092e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Prices"
-              }
-            },
-            "Property": "low"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "fbfef0bf5052d98a9e0c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Prices"
-              }
-            },
-            "Property": "high"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "98088c9f942110071168",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Prices"
-              }
-            },
-            "Property": "open"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0af2d3f60d00c3c4cc48",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Prices"
-              }
-            },
-            "Property": "close"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c61ee564b581e4c20076",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Prices"
-              }
-            },
-            "Property": "trade_date"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
