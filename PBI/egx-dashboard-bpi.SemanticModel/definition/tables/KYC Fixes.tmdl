@@ -1,0 +1,50 @@
+table 'KYC Fixes'
+	lineageTag: a2400d1e-d969-47e1-9fcc-729966415e69
+
+	column fix
+		dataType: string
+		lineageTag: 9e392bfc-757d-4731-ba6a-1c7b5551a96e
+		summarizeBy: none
+		sourceColumn: fix
+
+		annotation SummarizationSetBy = Automatic
+
+	column weak_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 73cec1a4-994e-46f4-828b-71b6ef7bcb1a
+		summarizeBy: sum
+		sourceColumn: weak_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column gap
+		dataType: double
+		lineageTag: 9dce36e0-0865-4bc1-81ee-89bf0f5da056
+		summarizeBy: sum
+		sourceColumn: gap
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column extra_investors
+		dataType: int64
+		formatString: 0
+		lineageTag: cff2eeda-131c-44e8-89d1-2f2ad563e089
+		summarizeBy: sum
+		sourceColumn: extra_investors
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KYC Fixes' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "boursa"),
+				    pbi_kyc_fixes = Source{[Schema="pbi",Item="kyc_fixes"]}[Data]
+				in
+				    pbi_kyc_fixes
+
+	changedProperty = Name
+

@@ -1,0 +1,81 @@
+table 'KYC Users'
+	lineageTag: 1e133ced-f0c8-45e4-bde1-a843d16c63d6
+
+	column user_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bcaf0cdf-fe7c-441b-9e02-d74742ee3cff
+		summarizeBy: sum
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: e382bd51-4ea8-48e3-8b0f-7645a197d891
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column goal
+		dataType: string
+		lineageTag: 06701087-2e45-44a1-9494-2e4bf7f37657
+		summarizeBy: none
+		sourceColumn: goal
+
+		annotation SummarizationSetBy = Automatic
+
+	column deposit_method
+		dataType: string
+		lineageTag: b9a4e16c-10ea-4f93-98f2-87896a8c49c6
+		summarizeBy: none
+		sourceColumn: deposit_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column approval_wait
+		dataType: string
+		lineageTag: b8953e5d-b136-460d-8367-3808fb43398a
+		summarizeBy: none
+		sourceColumn: approval_wait
+
+		annotation SummarizationSetBy = Automatic
+
+	column lesson
+		dataType: string
+		lineageTag: e21f72d4-8b66-49ab-af82-fbe5fae333e7
+		summarizeBy: none
+		sourceColumn: lesson
+
+		annotation SummarizationSetBy = Automatic
+
+	column had_7_days
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1658e776-79e3-4507-917e-8e8b1f1c5b79
+		summarizeBy: none
+		sourceColumn: had_7_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column step_reached
+		dataType: int64
+		formatString: 0
+		lineageTag: 285a232b-af91-472e-94ce-745de03ce882
+		summarizeBy: sum
+		sourceColumn: step_reached
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KYC Users' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "boursa"),
+				    pbi_kyc_users = Source{[Schema="pbi",Item="kyc_users"]}[Data]
+				in
+				    pbi_kyc_users
+
+	changedProperty = Name
+

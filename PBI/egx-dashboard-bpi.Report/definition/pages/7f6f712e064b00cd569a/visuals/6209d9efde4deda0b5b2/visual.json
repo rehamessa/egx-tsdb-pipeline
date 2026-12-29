@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6209d9efde4deda0b5b2",
+  "position": {
+    "x": 24,
+    "y": 91.689488152899585,
+    "z": 5001,
+    "height": 80,
+    "width": 1231.7758868961905,
+    "tabOrder": 5001
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "KYC Passed"
+                }
+              },
+              "queryRef": "_measures.KYC Passed",
+              "nativeQueryRef": "KYC Passed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Never Invested"
+                }
+              },
+              "queryRef": "_measures.Never Invested",
+              "nativeQueryRef": "Never Invested"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "KYC Invested %"
+                }
+              },
+              "queryRef": "_measures.KYC Invested %",
+              "nativeQueryRef": "KYC Invested %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
