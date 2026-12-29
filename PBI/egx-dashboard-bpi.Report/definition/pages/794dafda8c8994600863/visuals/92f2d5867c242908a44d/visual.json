@@ -1,0 +1,256 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "92f2d5867c242908a44d",
+  "position": {
+    "x": 24.12881267181568,
+    "y": 92,
+    "z": 3000,
+    "height": 309,
+    "width": 600,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickers"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "Tickers.ticker",
+              "nativeQueryRef": "ticker"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickers"
+                    }
+                  },
+                  "Property": "sector"
+                }
+              },
+              "queryRef": "Tickers.sector",
+              "nativeQueryRef": "sector"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Stock Return"
+                }
+              },
+              "queryRef": "_measures.Stock Return",
+              "nativeQueryRef": "Stock Return"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Stock Volatility"
+                }
+              },
+              "queryRef": "_measures.Stock Volatility",
+              "nativeQueryRef": "Stock Volatility"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Tickers"
+                  }
+                },
+                "Property": "ticker"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"data\": { \"name\": \"dataset\" },\r\n  \"transform\": [\r\n    { \"calculate\": \"replace(datum.ticker, ''.CA'', '''')\", \"as\": \"Stock\" },\r\n    {\r\n      \"joinaggregate\": [\r\n        { \"op\": \"mean\", \"field\": \"Stock Return\", \"as\": \"AvgReturn\" },\r\n        { \"op\": \"mean\", \"field\": \"Stock Volatility\", \"as\": \"AvgRisk\" }\r\n      ]\r\n    },\r\n    {\r\n      \"calculate\": \"datum[''Stock Return''] >= datum.AvgReturn && datum[''Stock Volatility''] < datum.AvgRisk ? ''More return, less risk'' : datum[''Stock Return''] < datum.AvgReturn && datum[''Stock Volatility''] >= datum.AvgRisk ? ''Less return, more risk'' : ''Mixed''\",\r\n      \"as\": \"Group\"\r\n    }\r\n  ],\r\n  \"encoding\": {\r\n    \"x\": {\r\n      \"field\": \"Stock Volatility\",\r\n      \"type\": \"quantitative\",\r\n      \"title\": \"Yearly volatility (risk)\",\r\n      \"scale\": { \"zero\": false, \"padding\": 20 },\r\n      \"axis\": { \"format\": \".0%\", \"tickCount\": 5, \"grid\": false }\r\n    },\r\n    \"y\": {\r\n      \"field\": \"Stock Return\",\r\n      \"type\": \"quantitative\",\r\n      \"title\": \"Return\",\r\n      \"axis\": { \"format\": \"+.0%\", \"tickCount\": 5, \"grid\": false }\r\n    }\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"mark\": { \"type\": \"rule\", \"color\": \"#9FC0C4\", \"strokeDash\": [4, 3] },\r\n      \"encoding\": {\r\n        \"x\": { \"aggregate\": \"mean\", \"field\": \"Stock Volatility\", \"type\": \"quantitative\" },\r\n        \"y\": null\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"rule\", \"color\": \"#9FC0C4\", \"strokeDash\": [4, 3] },\r\n      \"encoding\": {\r\n        \"x\": null,\r\n        \"y\": { \"aggregate\": \"mean\", \"field\": \"Stock Return\", \"type\": \"quantitative\" }\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"circle\", \"size\": 90, \"opacity\": 0.9 },\r\n      \"encoding\": {\r\n        \"color\": {\r\n          \"field\": \"Group\",\r\n          \"type\": \"nominal\",\r\n          \"title\": null,\r\n          \"scale\": {\r\n            \"domain\": [\"More return, less risk\", \"Mixed\", \"Less return, more risk\"],\r\n            \"range\": [\"#3F7D00\", \"#9FC0C4\", \"#CE0C3E\"]\r\n          },\r\n          \"legend\": { \"orient\": \"top\" }\r\n        },\r\n        \"tooltip\": [\r\n          { \"field\": \"Stock\" },\r\n          { \"field\": \"sector\", \"title\": \"Sector\" },\r\n          { \"field\": \"Stock Return\", \"type\": \"quantitative\", \"format\": \"+.1%\" },\r\n          { \"field\": \"Stock Volatility\", \"type\": \"quantitative\", \"format\": \".1%\" }\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"text\", \"dy\": -10, \"fontSize\": 10, \"color\": \"#003037\" },\r\n      \"encoding\": { \"text\": { \"field\": \"Stock\" } }\r\n    }\r\n  ],\r\n  \"config\": {\r\n    \"font\": \"Segoe UI\",\r\n    \"view\": { \"stroke\": null },\r\n    \"axis\": { \"labelColor\": \"#4F7178\", \"titleColor\": \"#4F7178\", \"domain\": false, \"ticks\": false }\r\n  }\r\n}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"ticker\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"sector\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Stock Return\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "249D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "566D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Who paid you for the risk in 2026?'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d1fe83572c85b0a362d3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tickers"
+              }
+            },
+            "Property": "ticker"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "59c0da3f1ea38db40002",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tickers"
+              }
+            },
+            "Property": "sector"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6b1f2ca686227ecdeaa2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Stock Return"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "684fab4611b915ab0c30",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_measures"
+              }
+            },
+            "Property": "Stock Volatility"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

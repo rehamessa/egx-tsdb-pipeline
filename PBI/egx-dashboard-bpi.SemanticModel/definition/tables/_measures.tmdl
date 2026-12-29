@@ -319,6 +319,78 @@ table _measures
 			    & FixRows & "</div>"
 		lineageTag: cea7dc44-28fd-46b1-b733-00bfac5e38eb
 
+	measure 'Stock Volatility' = STDEV.S ( Prices[daily_return] ) * SQRT ( 252 )
+		lineageTag: ada94b42-363a-421f-9176-a37130284b33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Max Drawdown' =
+			
+			VAR Days =
+			    ADDCOLUMNS (
+			        VALUES ( Prices[trade_date] ),
+			        "@Close", CALCULATE ( MAX ( Prices[close] ) )
+			    )
+			RETURN
+			    MINX (
+			        Days,
+			        VAR ThisDay = Prices[trade_date]
+			        VAR Peak =
+			            MAXX ( FILTER ( Days, Prices[trade_date] <= ThisDay ), [@Close] )
+			        RETURN
+			            DIVIDE ( [@Close], Peak ) - 1
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3f1e5413-9dc7-4f07-be41-5c6e8cc9579c
+
+	measure 'Risk HTML' =
+			
+			VAR Drops =
+			    ADDCOLUMNS ( VALUES ( Tickers[ticker] ), "@Drop", [Max Drawdown] )
+			VAR Worst5 =
+			    TOPN ( 5, FILTER ( Drops, NOT ISBLANK ( [@Drop] ) ), [@Drop], ASC )
+			VAR StockRows =
+			    CONCATENATEX (
+			        Worst5,
+			        VAR Stock = SUBSTITUTE ( Tickers[ticker], ".CA", "" )
+			        VAR Left10K = FORMAT ( 10000 * ( 1 + [@Drop] ), "#,0" )
+			        VAR BarWidth = FORMAT ( 100 * ( 1 + [@Drop] ), "0" )
+			        RETURN
+			            "<div style='margin-top:9px;font-size:13px'><b>" & Stock
+			                & "</b><span style='float:right'>EGP " & Left10K & "</span></div>"
+			                & "<div style='background:#CE0C3E;height:7px;margin-top:4px'>"
+			                & "<div style='background:#008C80;height:7px;width:" & BarWidth & "%'></div></div>",
+			        "",
+			        [@Drop], ASC
+			    )
+			RETURN
+			    "<div style='font-family:Segoe UI;color:#003037'>"
+			        & "<div style='font-size:14px;font-weight:600'>EGP 10,000 at the peak fell to</div>"
+			        & "<div style='font-size:11px;color:#4F7178'>Green = left, red = lost</div>"
+			        & StockRows & "</div>"
+		lineageTag: ff0d40c1-da46-4809-8052-0b36d4ba9881
+
+	measure 'Sector Month Return' =
+			
+			IF ( NOT ISEMPTY ( Prices ), [Sector Return] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: 3c5c151d-acc0-4c69-aab5-f4202678438c
+
+	measure 'Sector Month Color' =
+			
+			VAR R = [Sector Month Return]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( R ), "#F0F8FC",
+			        R > 0.05, "#A9D37A",
+			        R > 0, "#DDEFC8",
+			        R < -0.05, "#F0A3B5",
+			        R < 0, "#FADCE3",
+			        "#F0F8FC"
+			    )
+		lineageTag: 51254ba6-cee0-40c8-bc77-df530a98ccbd
+
 	column Column
 		formatString: 0
 		lineageTag: 1f1361e6-92b5-45ec-9bde-4ec3d7968b78
