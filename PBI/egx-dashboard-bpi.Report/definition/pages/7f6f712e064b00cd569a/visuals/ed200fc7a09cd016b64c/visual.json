@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ed200fc7a09cd016b64c",
+  "position": {
+    "x": 24.12881267181568,
+    "y": 188,
+    "z": 3000,
+    "height": 499.4664223065846,
+    "width": 499.4664223065846,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KYC Steps"
+                    }
+                  },
+                  "Property": "step"
+                }
+              },
+              "queryRef": "KYC Steps.step",
+              "nativeQueryRef": "step"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KYC Steps"
+                    }
+                  },
+                  "Property": "step_no"
+                }
+              },
+              "queryRef": "Sum(KYC Steps.step_no)",
+              "nativeQueryRef": "step_no"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Lost Before Step"
+                }
+              },
+              "queryRef": "_measures.Lost Before Step",
+              "nativeQueryRef": "Lost Before Step"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_measures"
+                    }
+                  },
+                  "Property": "Users at Step"
+                }
+              },
+              "queryRef": "_measures.Users at Step",
+              "nativeQueryRef": "Users at Step"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "KYC Steps"
+                  }
+                },
+                "Property": "step"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"data\": { \"name\": \"dataset\" },\r\n  \"transform\": [\r\n    { \"calculate\": \"datum[''Lost Before Step''] || 0\", \"as\": \"lost\" },\r\n    { \"calculate\": \"datum[''Users at Step''] + datum.lost\", \"as\": \"before\" },\r\n    { \"joinaggregate\": [{ \"op\": \"max\", \"field\": \"lost\", \"as\": \"worst\" }] },\r\n    {\r\n      \"calculate\": \"format(datum[''Users at Step''], '','') + (datum.lost > 0 ? ''  (-'' + format(datum.lost, '','') + '')'' : '''')\",\r\n      \"as\": \"label\"\r\n    }\r\n  ],\r\n  \"encoding\": {\r\n    \"y\": {\r\n      \"field\": \"step\",\r\n      \"type\": \"nominal\",\r\n      \"title\": null,\r\n      \"sort\": { \"field\": \"step_no\", \"op\": \"min\" }\r\n    }\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"mark\": { \"type\": \"bar\", \"height\": 20, \"color\": \"#008C80\" },\r\n      \"encoding\": {\r\n        \"x\": { \"field\": \"Users at Step\", \"type\": \"quantitative\", \"axis\": null }\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"bar\", \"height\": 20 },\r\n      \"encoding\": {\r\n        \"x\": { \"field\": \"Users at Step\", \"type\": \"quantitative\" },\r\n        \"x2\": { \"field\": \"before\" },\r\n        \"color\": {\r\n          \"condition\": { \"test\": \"datum.lost === datum.worst\", \"value\": \"#FF5E00\" },\r\n          \"value\": \"#9FC0C4\"\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"text\", \"align\": \"left\", \"dy\": -18, \"color\": \"#003037\" },\r\n      \"encoding\": {\r\n        \"x\": { \"value\": 2 },\r\n        \"text\": { \"field\": \"label\" }\r\n      }\r\n    }\r\n  ],\r\n  \"config\": {\r\n    \"font\": \"Segoe UI\",\r\n    \"view\": { \"stroke\": null },\r\n    \"axis\": { \"domain\": false, \"ticks\": false, \"labelFontSize\": 12, \"labelLimit\": 200 },\r\n    \"text\": { \"fontSize\": 12 }\r\n  }\r\n}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"ticker\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"sector\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Stock Return\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "440D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "465D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Half of the people who viewed a product never tried to deposit'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

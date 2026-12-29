@@ -232,6 +232,93 @@ table _measures
 			)
 		lineageTag: 26fe4ba2-5b7c-46de-aebc-7ac31f03e388
 
+	measure 'KYC Passed' = COUNTROWS ( 'KYC Users' )
+		formatString: 0
+		lineageTag: a7a95048-b140-464f-b5f1-66f85e98bdb7
+
+	measure 'Never Invested' = CALCULATE ( [KYC Passed], 'KYC Users'[step_reached] < 7 )
+		formatString: 0
+		lineageTag: 1f6c41ba-1659-4034-9107-a05bb064af82
+
+	measure 'KYC Invested %' =
+			
+			DIVIDE (
+			    CALCULATE ( [KYC Passed], 'KYC Users'[step_reached] = 7, 'KYC Users'[had_7_days] = TRUE () ),
+			    CALCULATE ( [KYC Passed], 'KYC Users'[had_7_days] = TRUE () )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f86eee95-efed-41eb-9bf2-a73fda00a103
+
+	measure 'Users at Step' =
+			
+			VAR ThisStep = MAX ( 'KYC Steps'[step_no] )
+			RETURN
+			CALCULATE (
+			    [KYC Passed],
+			    'KYC Users'[step_reached] >= ThisStep,
+			    'KYC Users'[had_7_days] = TRUE ()
+			)
+		formatString: 0
+		lineageTag: e4be4891-f4cf-493f-a93f-db99abcaefba
+
+	measure 'Lost Before Step' =
+			
+			VAR ThisStep = MAX ( 'KYC Steps'[step_no] )
+			RETURN
+			CALCULATE (
+			    [KYC Passed],
+			    'KYC Users'[step_reached] = ThisStep - 1,
+			    'KYC Users'[had_7_days] = TRUE ()
+			)
+		formatString: 0
+		lineageTag: 7c1c9f6c-9000-4639-8685-05e5c64c791e
+
+	measure 'Opened App %' =
+			
+			DIVIDE (
+			    CALCULATE ( [KYC Passed], 'KYC Users'[step_reached] >= 2, 'KYC Users'[had_7_days] = TRUE () ),
+			    CALCULATE ( [KYC Passed], 'KYC Users'[had_7_days] = TRUE () )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c04895c1-b880-40d7-ab2c-56d0a9ee0052
+
+	measure 'Tried Deposit %' =
+			
+			DIVIDE (
+			    CALCULATE ( [KYC Passed], 'KYC Users'[step_reached] >= 4, 'KYC Users'[had_7_days] = TRUE () ),
+			    CALCULATE ( [KYC Passed], 'KYC Users'[step_reached] >= 3, 'KYC Users'[had_7_days] = TRUE () )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8e219e78-f1d1-4064-8ee5-ae8fa2f0ed5e
+
+	measure 'Deposit Success %' =
+			
+			DIVIDE (
+			    CALCULATE ( [KYC Passed], 'KYC Users'[step_reached] >= 5, 'KYC Users'[had_7_days] = TRUE () ),
+			    CALCULATE ( [KYC Passed], 'KYC Users'[step_reached] >= 4, 'KYC Users'[had_7_days] = TRUE () )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bbf58ca3-92ea-405a-a57c-d0d6ec847953
+
+	measure 'KYC HTML' =
+			
+			VAR FixRows =
+			    CONCATENATEX (
+			        'KYC Fixes',
+			        "<div style='padding:8px 0;border-top:1px solid #D8E6EC;font-size:13px'>"
+			            & 'KYC Fixes'[fix]
+			            & "<br><b style='font-size:18px;color:#008C80'>+"
+			            & FORMAT ( 'KYC Fixes'[extra_investors], "#,0" )
+			            & "</b> investors</div>",
+			        "",
+			        'KYC Fixes'[extra_investors], DESC
+			    )
+			RETURN
+			"<div style='font-family:Segoe UI;color:#003037'>"
+			    & "<div style='font-size:14px;font-weight:600;padding-bottom:6px'>What to fix first</div>"
+			    & FixRows & "</div>"
+		lineageTag: cea7dc44-28fd-46b1-b733-00bfac5e38eb
+
 	column Column
 		formatString: 0
 		lineageTag: 1f1361e6-92b5-45ec-9bde-4ec3d7968b78
