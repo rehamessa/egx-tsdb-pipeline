@@ -1,0 +1,52 @@
+table 'Liquidity Events'
+	lineageTag: 3364ded5-640a-4951-8266-3f3fc823657f
+
+	column event_label
+		dataType: string
+		lineageTag: 2e8bfc95-6722-43dc-b9f3-a351318b0486
+		summarizeBy: none
+		sourceColumn: event_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e6b7d8a8-83c7-4400-9652-c7cb49f65504
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column event_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a90b225e-3cde-4bd8-9477-2be412a46d7d
+		summarizeBy: sum
+		sourceColumn: event_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column ratio_before
+		dataType: double
+		lineageTag: 6e5abae0-2544-4400-b9d0-492e1b1ebdde
+		summarizeBy: sum
+		sourceColumn: ratio_before
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Liquidity Events' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "boursa"),
+				    pbi_liquidity_events = Source{[Schema="pbi",Item="liquidity_events"]}[Data]
+				in
+				    pbi_liquidity_events
+
+	changedProperty = Name
+

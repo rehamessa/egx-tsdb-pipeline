@@ -4,10 +4,10 @@
   "position": {
     "x": 451.20879696295322,
     "y": 12.06440633590784,
-    "z": 9000,
+    "z": 6000,
     "height": 60.3220316795392,
     "width": 166.4888074355282,
-    "tabOrder": 9000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -119,6 +119,13 @@
                   }
                 }
               }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
             }
           }
         }
@@ -146,6 +153,13 @@
                       "Value": "'#003037'"
                     }
                   }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }

@@ -11,3 +11,11 @@ relationship 3e1380a9-d565-3b52-0820-b37a88078405
 	fromColumn: 'Market Daily'.trade_date
 	toColumn: Calendar.Date
 
+relationship AutoDetected_657b5d6b-a85f-434f-8bbf-d82743344e2b
+	fromColumn: 'Liquidity Events'.event_label
+	toColumn: 'Liquidity Tests'.event_label
+
+relationship AutoDetected_31d4a638-ab97-43f1-b46d-b0314debae5d
+	fromColumn: 'Liquidity Profile'.event_label
+	toColumn: 'Liquidity Tests'.event_label
+

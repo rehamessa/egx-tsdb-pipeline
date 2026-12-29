@@ -200,6 +200,38 @@ table _measures
 	measure 'Month Color' = IF ( [Monthly Return] < 0, "#CE0C3E", "#3F7D00" )
 		lineageTag: 28559096-191a-4104-ad24-6f0285a516d7
 
+	measure 'Event Change' = AVERAGE ( 'Liquidity Tests'[change_pct] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fa5a51af-45a9-4706-ba5b-26ab33db7f71
+
+	measure 'Event Color' =
+			
+			IF ( MAX ( 'Liquidity Tests'[p_corrected] ) < 0.05, "#FF5E00", "#9FC0C4" )
+		lineageTag: 46de297c-a430-4240-ad05-6b47dcbcc8f8
+
+	measure 'Liquidity Level' = AVERAGE ( 'Liquidity Profile'[avg_ratio] )
+		formatString: 0%;-0%;0%
+		lineageTag: 8815e18b-5f0a-4864-b00b-fe0db1c20e3d
+
+	measure 'Liquidity HTML' =
+			
+			VAR EventName = SELECTEDVALUE ( 'Liquidity Tests'[event_label] )
+			VAR Change = MAX ( 'Liquidity Tests'[change_pct] )
+			VAR P = MAX ( 'Liquidity Tests'[p_corrected] )
+			VAR Below = MAX ( 'Liquidity Tests'[events_below] )
+			VAR Total = MAX ( 'Liquidity Tests'[events] )
+			VAR Verdict = IF ( P < 0.05, "Proven", "Not proven yet" )
+			RETURN
+			IF (
+			    ISBLANK ( EventName ),
+			    "Pick an event",
+			    "<div style='font-family:Segoe UI;color:#003037;border-left:6px solid " & [Event Color] & ";padding-left:14px'>"
+			        & "<div style='font-size:24px;font-weight:600'>" & EventName & ": " & FORMAT ( Change, "+0.0%;-0.0%" ) & "</div>"
+			        & "<div style='font-size:14px'><b>" & Verdict & "</b> (p = " & FORMAT ( P, "0.000" ) & "). Below normal in "
+			        & Below & " of " & Total & " events.</div></div>"
+			)
+		lineageTag: 26fe4ba2-5b7c-46de-aebc-7ac31f03e388
+
 	column Column
 		formatString: 0
 		lineageTag: 1f1361e6-92b5-45ec-9bde-4ec3d7968b78

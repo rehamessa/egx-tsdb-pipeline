@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Prices","Tickers","Market Daily"]
+annotation PBI_QueryOrder = ["Prices","Tickers","Market Daily","Liquidity Events","Liquidity Profile","Liquidity Tests"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -18,6 +18,9 @@ ref table Tickers
 ref table 'Market Daily'
 ref table Calendar
 ref table _measures
+ref table 'Liquidity Events'
+ref table 'Liquidity Profile'
+ref table 'Liquidity Tests'
 
 ref cultureInfo en-US
 

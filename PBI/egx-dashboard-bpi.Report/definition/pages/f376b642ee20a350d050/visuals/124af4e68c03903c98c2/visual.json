@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "124af4e68c03903c98c2",
+  "position": {
+    "x": 24.12881267181568,
+    "y": 446,
+    "z": 6000,
+    "height": 248,
+    "width": 1231.7758868961905,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Liquidity Events"
+                    }
+                  },
+                  "Property": "event_date"
+                }
+              },
+              "queryRef": "Liquidity Events.event_date",
+              "nativeQueryRef": "event_date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Liquidity Events"
+                    }
+                  },
+                  "Property": "event_label"
+                }
+              },
+              "queryRef": "Liquidity Events.event_label",
+              "nativeQueryRef": "event_label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Liquidity Events"
+                    }
+                  },
+                  "Property": "event_year"
+                }
+              },
+              "queryRef": "Sum(Liquidity Events.event_year)",
+              "nativeQueryRef": "event_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Liquidity Events"
+                    }
+                  },
+                  "Property": "ratio_before"
+                }
+              },
+              "queryRef": "Sum(Liquidity Events.ratio_before)",
+              "nativeQueryRef": "ratio_before"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Liquidity Events"
+                  }
+                },
+                "Property": "event_date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\r\n  \"data\": { \"name\": \"dataset\" },\r\n  \"encoding\": {\r\n    \"y\": {\r\n      \"field\": \"event_label\",\r\n      \"type\": \"nominal\",\r\n      \"title\": null,\r\n      \"sort\": [\"Ramadan\", \"Eid al-Fitr\", \"Eid al-Adha\", \"Quarter close\"]\r\n    }\r\n  },\r\n  \"layer\": [\r\n    {\r\n      \"data\": { \"values\": [{ \"normal\": 1.08 }] },\r\n      \"mark\": { \"type\": \"rule\", \"color\": \"#4F7178\", \"strokeDash\": [4, 3] },\r\n      \"encoding\": {\r\n        \"x\": { \"field\": \"normal\", \"type\": \"quantitative\" },\r\n        \"y\": null\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"circle\", \"size\": 90, \"opacity\": 0.6, \"color\": \"#008C80\" },\r\n      \"encoding\": {\r\n        \"x\": {\r\n          \"field\": \"ratio_before\",\r\n          \"type\": \"quantitative\",\r\n          \"title\": \"Trading level in the 5 days before (dashed = normal)\",\r\n          \"scale\": { \"zero\": false },\r\n          \"axis\": { \"format\": \".0%\" }\r\n        },\r\n        \"tooltip\": [\r\n          { \"field\": \"event_label\", \"title\": \"Event\" },\r\n          { \"field\": \"event_year\", \"title\": \"Year\" },\r\n          { \"field\": \"ratio_before\", \"type\": \"quantitative\", \"title\": \"Level\", \"format\": \".0%\" }\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"mark\": { \"type\": \"tick\", \"thickness\": 4, \"size\": 26, \"color\": \"#FF5E00\" },\r\n      \"encoding\": {\r\n        \"x\": { \"aggregate\": \"mean\", \"field\": \"ratio_before\", \"type\": \"quantitative\" }\r\n      }\r\n    },\r\n    {\r\n      \"transform\": [{ \"filter\": \"datum.ratio_before > 1.8\" }],\r\n      \"mark\": { \"type\": \"text\", \"dy\": -13, \"color\": \"#003037\" },\r\n      \"encoding\": {\r\n        \"x\": { \"field\": \"ratio_before\", \"type\": \"quantitative\" },\r\n        \"text\": { \"field\": \"event_year\" }\r\n      }\r\n    }\r\n  ],\r\n  \"config\": { \"font\": \"Segoe UI\", \"view\": { \"stroke\": null } }\r\n}'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"ticker\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"sector\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Stock Return\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "188D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1198D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'One year lifts the Ramadan average'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
