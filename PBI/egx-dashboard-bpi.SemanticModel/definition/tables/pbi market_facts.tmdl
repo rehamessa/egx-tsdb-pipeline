@@ -1,0 +1,61 @@
+table 'pbi market_facts'
+	lineageTag: a35e8249-3d00-481e-9821-feee4753e86e
+
+	column fact_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e02ac5b-931b-4a75-ae46-e59b098767a0
+		summarizeBy: sum
+		sourceColumn: fact_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column fact
+		dataType: string
+		lineageTag: 4b2c3d92-3da6-4b80-944a-c88d914f8152
+		summarizeBy: none
+		sourceColumn: fact
+
+		annotation SummarizationSetBy = Automatic
+
+	column figure
+		dataType: string
+		lineageTag: 9176b733-4b6f-49eb-af55-a4358ab96f19
+		summarizeBy: none
+		sourceColumn: figure
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: ecfd01b3-ea6c-4dc1-af84-d42057be7759
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column said_by
+		dataType: string
+		lineageTag: 6499eaf6-f267-432d-bb00-4158cd976a52
+		summarizeBy: none
+		sourceColumn: said_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_url
+		dataType: string
+		lineageTag: f74c204e-9664-4521-9555-7decbdc89bae
+		summarizeBy: none
+		sourceColumn: source_url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'pbi market_facts' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "boursa"),
+				    pbi_market_facts = Source{[Schema="pbi",Item="market_facts"]}[Data]
+				in
+				    pbi_market_facts
+

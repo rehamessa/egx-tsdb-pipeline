@@ -1,0 +1,55 @@
+table 'pbi trader_share'
+	lineageTag: 54e8409f-c2cb-48d2-8049-61afe57364f9
+
+	column period_order
+		dataType: int64
+		formatString: 0
+		lineageTag: dd9a9070-2212-48df-89f1-f912b90f3c1f
+		summarizeBy: sum
+		sourceColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_label
+		dataType: string
+		lineageTag: 9de4ae84-b228-49fe-a4fd-af36b33c12b6
+		summarizeBy: none
+		sourceColumn: period_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column investor_type
+		dataType: string
+		lineageTag: afbc2fdb-38ad-47c5-81c8-e68c85340f43
+		summarizeBy: none
+		sourceColumn: investor_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column share
+		dataType: double
+		lineageTag: f065f1bc-a925-4b6f-ad63-5495478c60b4
+		summarizeBy: sum
+		sourceColumn: share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_url
+		dataType: string
+		lineageTag: ef6b82d8-eec6-4bae-8909-d742e4c0b1e7
+		summarizeBy: none
+		sourceColumn: source_url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'pbi trader_share' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "boursa"),
+				    pbi_trader_share = Source{[Schema="pbi",Item="trader_share"]}[Data]
+				in
+				    pbi_trader_share
+

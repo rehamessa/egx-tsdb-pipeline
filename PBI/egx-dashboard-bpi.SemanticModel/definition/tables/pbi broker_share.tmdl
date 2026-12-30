@@ -1,0 +1,57 @@
+table 'pbi broker_share'
+	lineageTag: 4d7136fb-508b-479c-8af3-ddc5ec07826d
+
+	column broker_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: d0f73f76-f7ac-43a8-b416-cfe4359fdc18
+		summarizeBy: sum
+		sourceColumn: broker_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column broker
+		dataType: string
+		lineageTag: e9d481c6-52c9-4c62-9826-0e670de1a9eb
+		summarizeBy: none
+		sourceColumn: broker
+
+		annotation SummarizationSetBy = Automatic
+
+	column traded_value_bn
+		dataType: double
+		lineageTag: 958a15cc-1955-45ce-a918-096adc8f7600
+		summarizeBy: sum
+		sourceColumn: traded_value_bn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share
+		dataType: double
+		lineageTag: cd5be81d-c65d-4a5a-aadd-69974e8eeed8
+		summarizeBy: sum
+		sourceColumn: share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_url
+		dataType: string
+		lineageTag: a31e0ac1-a803-43b6-b3d4-784cf664a570
+		summarizeBy: none
+		sourceColumn: source_url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'pbi broker_share' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "boursa"),
+				    pbi_broker_share = Source{[Schema="pbi",Item="broker_share"]}[Data]
+				in
+				    pbi_broker_share
+
