@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 723.20001220703125,
+        "x": 722.59999752044678,
         "y": 0
       },
       "nodes": [
         {
           "location": {
             "x": 68,
-            "y": 387.5
+            "y": 406.25
           },
           "nodeIndex": "Tickers",
           "nodeLineageTag": "a1c9b9b6-665e-482f-a8c8-b60234f17ecb",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 61,
-            "y": 37.5
+            "y": 56.25
           },
           "nodeIndex": "Prices",
           "nodeLineageTag": "f5fb079f-cabb-4599-993c-4554f2d79907",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 353,
-            "y": 37.5
+            "y": 56.25
           },
           "nodeIndex": "Market Daily",
           "nodeLineageTag": "d93ee13a-33da-47ab-a109-433e4abffc06",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 499.59999752044678,
-            "y": 254.5
+            "y": 273.25
           },
           "nodeIndex": "Calendar",
           "nodeLineageTag": "ed0d6523-2596-4a34-aa3e-ceb578e60a03",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 722.59999752044678,
-            "y": 188.5
+            "y": 207.25
           },
           "nodeIndex": "_measures",
           "size": {
@@ -75,7 +75,7 @@
         {
           "location": {
             "x": 1563.9830475351405,
-            "y": 117.65530204015428
+            "y": 136.40530204015428
           },
           "nodeIndex": "Liquidity Events",
           "size": {
@@ -87,7 +87,7 @@
         {
           "location": {
             "x": 995.59999752044678,
-            "y": 159.64041281975426
+            "y": 178.39041281975426
           },
           "nodeIndex": "Liquidity Profile",
           "size": {
@@ -99,7 +99,7 @@
         {
           "location": {
             "x": 1279.8015587136319,
-            "y": 88.500000000000028
+            "y": 107.25000000000003
           },
           "nodeIndex": "Liquidity Tests",
           "size": {
@@ -111,7 +111,7 @@
         {
           "location": {
             "x": 2354.9830475351405,
-            "y": 127.5
+            "y": 146.25
           },
           "nodeIndex": "KYC Users",
           "size": {
@@ -123,7 +123,7 @@
         {
           "location": {
             "x": 2070.9830475351405,
-            "y": 199.5
+            "y": 218.25
           },
           "nodeIndex": "KYC Steps",
           "size": {
@@ -135,7 +135,7 @@
         {
           "location": {
             "x": 1837.9830475351405,
-            "y": 74.5
+            "y": 93.25
           },
           "nodeIndex": "KYC Fixes",
           "nodeLineageTag": "a2400d1e-d969-47e1-9fcc-729966415e69",
@@ -144,6 +144,42 @@
             "width": 234
           },
           "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 2577.9830475351405,
+            "y": 169.75
+          },
+          "nodeIndex": "Broker Share",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3145.9830475351405,
+            "y": 169.75
+          },
+          "nodeIndex": "Trader Share",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2861.9830475351405,
+            "y": 157.75
+          },
+          "nodeIndex": "Market Facts",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Prices","Tickers","Market Daily","Liquidity Events","Liquidity Profile","Liquidity Tests","KYC Fixes","KYC Steps","KYC Users","pbi trader_share","pbi broker_share","pbi market_facts"]
+annotation PBI_QueryOrder = ["Prices","Tickers","Market Daily","Liquidity Events","Liquidity Profile","Liquidity Tests","KYC Fixes","KYC Steps","KYC Users","Trader Share","Broker Share","Market Facts"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -24,9 +24,9 @@ ref table 'Liquidity Tests'
 ref table 'KYC Fixes'
 ref table 'KYC Steps'
 ref table 'KYC Users'
-ref table 'pbi trader_share'
-ref table 'pbi broker_share'
-ref table 'pbi market_facts'
+ref table 'Trader Share'
+ref table 'Broker Share'
+ref table 'Market Facts'
 
 ref cultureInfo en-US
 

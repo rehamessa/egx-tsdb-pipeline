@@ -375,48 +375,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "fd4b6f49771aeb38c070",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Last Close"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e3aac716712c5d97025b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Last Day Return"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6848a4d9380457202d99",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Stock Value Last Day"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

@@ -1,4 +1,4 @@
-table 'pbi broker_share'
+table 'Broker Share'
 	lineageTag: 4d7136fb-508b-479c-8af3-ddc5ec07826d
 
 	column broker_rank
@@ -46,7 +46,7 @@ table 'pbi broker_share'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'pbi broker_share' = m
+	partition 'Broker Share' = m
 		mode: import
 		source =
 				let
@@ -54,4 +54,6 @@ table 'pbi broker_share'
 				    pbi_broker_share = Source{[Schema="pbi",Item="broker_share"]}[Data]
 				in
 				    pbi_broker_share
+
+	changedProperty = Name
 
