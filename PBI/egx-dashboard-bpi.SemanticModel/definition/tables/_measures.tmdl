@@ -391,6 +391,49 @@ table _measures
 			    )
 		lineageTag: 51254ba6-cee0-40c8-bc77-df530a98ccbd
 
+	measure 'Trading Share' = SUM ( 'Trader Share'[share] )
+		lineageTag: b388f6a6-5cb3-46f5-85e6-1a73c1d77686
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Individuals Latest' =
+			
+			CALCULATE (
+			    [Trading Share],
+			    'Trader Share'[investor_type] = "Individuals",
+			    'Trader Share'[period_label] = "Aug 2026"
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7f5db065-34e9-4657-a4b5-2ba9a393afc7
+
+	measure 'Broker Market Share' = SUM ( 'Broker Share'[share] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e5149a39-bf8a-461a-a5d1-b7ed15995baa
+
+	measure 'Broker Color' =
+			
+			IF ( SELECTEDVALUE ( 'Broker Share'[broker] ) = "Thndr", "#FF5E00", "#008C80" )
+		lineageTag: b98cf90f-1a5f-4856-8795-7bf3451820d4
+
+	measure 'Traders HTML' =
+			
+			VAR Facts =
+			    CONCATENATEX (
+			        'Market Facts',
+			        "<td style='width:20%;padding:0 6px;vertical-align:top'>"
+			            & "<div style='border-top:4px solid #008C80;padding-top:8px'>"
+			            & "<div style='font-size:18px;font-weight:600'>" & 'Market Facts'[figure] & "</div>"
+			            & "<div style='font-size:12px;margin-top:4px'>" & 'Market Facts'[fact] & "</div>"
+			            & "<div style='font-size:11px;color:#4F7178;margin-top:4px'>"
+			            & 'Market Facts'[said_by] & ", " & 'Market Facts'[period] & "</div></div></td>",
+			        "",
+			        'Market Facts'[fact_order], ASC
+			    )
+			RETURN
+			    "<div style='font-family:Segoe UI;color:#003037'>"
+			        & "<table style='width:100%;table-layout:fixed'><tr>" & Facts & "</tr></table></div>"
+		lineageTag: d5f543b2-89d7-4223-8597-82aaa380143d
+
 	column Column
 		formatString: 0
 		lineageTag: 1f1361e6-92b5-45ec-9bde-4ec3d7968b78

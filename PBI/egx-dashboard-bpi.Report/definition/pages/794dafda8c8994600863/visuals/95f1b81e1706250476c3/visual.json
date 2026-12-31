@@ -4,10 +4,10 @@
   "position": {
     "x": 224.39795784788583,
     "y": 12.06440633590784,
-    "z": 7002,
+    "z": 5000,
     "height": 60.3220316795392,
     "width": 226.81083911506741,
-    "tabOrder": 7002
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -246,23 +246,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d17e956d95221657db80",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

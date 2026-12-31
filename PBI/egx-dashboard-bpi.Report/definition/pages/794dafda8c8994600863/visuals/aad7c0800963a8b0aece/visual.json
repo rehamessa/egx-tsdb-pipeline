@@ -197,20 +197,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "d6f61eb37e639e170a9a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Last Day Return"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "502253e24062952e7176",
         "field": {
           "Column": {
@@ -310,20 +296,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "dc93186a410dd7067714",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_measures"
-              }
-            },
-            "Property": "Max Drawdown"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

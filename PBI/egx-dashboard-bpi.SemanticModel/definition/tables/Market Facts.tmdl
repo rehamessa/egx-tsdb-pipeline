@@ -1,4 +1,4 @@
-table 'pbi market_facts'
+table 'Market Facts'
 	lineageTag: a35e8249-3d00-481e-9821-feee4753e86e
 
 	column fact_order
@@ -50,7 +50,7 @@ table 'pbi market_facts'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'pbi market_facts' = m
+	partition 'Market Facts' = m
 		mode: import
 		source =
 				let
@@ -58,4 +58,6 @@ table 'pbi market_facts'
 				    pbi_market_facts = Source{[Schema="pbi",Item="market_facts"]}[Data]
 				in
 				    pbi_market_facts
+
+	changedProperty = Name
 
