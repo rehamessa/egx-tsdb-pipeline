@@ -5,7 +5,7 @@
     "x": 430.6993061919099,
     "y": 392.09320591700481,
     "z": 6000,
-    "height": 308.84880219924071,
+    "height": 303.907,
     "width": 372.79015577955226,
     "tabOrder": 6000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Tickers.ticker",
-              "nativeQueryRef": "ticker"
+              "nativeQueryRef": "Ticker",
+              "displayName": "Ticker"
             },
             {
               "field": {
@@ -229,7 +230,35 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Most traded on the last day'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }

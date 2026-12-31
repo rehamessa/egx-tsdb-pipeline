@@ -141,7 +141,7 @@
             "viewportHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "440D"
+                  "Value": "436D"
                 }
               }
             },
@@ -183,7 +183,21 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_measures.Last Close",
-              "nativeQueryRef": "Last Close"
+              "nativeQueryRef": "Last closing price",
+              "displayName": "Last closing price"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "_measures.Last Day Return",
-              "nativeQueryRef": "Last Day Return"
+              "nativeQueryRef": "Change on the last day",
+              "displayName": "Change on the last day"
             }
           ]
         }

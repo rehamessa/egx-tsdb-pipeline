@@ -5,7 +5,7 @@
     "x": 24.12881267181568,
     "y": 392,
     "z": 5000,
-    "height": 309,
+    "height": 304,
     "width": 400,
     "tabOrder": 5000
   },
@@ -150,7 +150,21 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }
