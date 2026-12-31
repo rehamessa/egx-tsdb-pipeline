@@ -5,7 +5,7 @@
     "x": 424.667103023956,
     "y": 472.92472836758736,
     "z": 5000,
-    "height": 240.08168608456603,
+    "height": 246.11388925251995,
     "width": 840.88912161277653,
     "tabOrder": 5000
   },
@@ -155,7 +155,7 @@
             "viewportHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "180D"
+                  "Value": "183D"
                 }
               }
             },
@@ -197,7 +197,21 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }

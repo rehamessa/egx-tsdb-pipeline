@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "dcab61203ac7d0160e3d",
   "position": {
-    "x": 24.12881267181568,
-    "y": 6.03220316795392,
+    "x": 24,
+    "y": 20,
     "z": 1000,
-    "height": 63.941353580311556,
-    "width": 63.941353580311556,
+    "height": 48,
+    "width": 48,
     "tabOrder": 1000
   },
   "visual": {
@@ -20,7 +20,7 @@
                 "name": {
                   "expr": {
                     "Literal": {
-                      "Value": "'logo-white.png'"
+                      "Value": "'icon-candles.png'"
                     }
                   }
                 },
@@ -29,14 +29,14 @@
                     "ResourcePackageItem": {
                       "PackageName": "RegisteredResources",
                       "PackageType": 1,
-                      "ItemName": "logo-white9869547354444287.png"
+                      "ItemName": "icon-candles.png"
                     }
                   }
                 },
                 "scaling": {
                   "expr": {
                     "Literal": {
-                      "Value": "'Normal'"
+                      "Value": "'Fit'"
                     }
                   }
                 }

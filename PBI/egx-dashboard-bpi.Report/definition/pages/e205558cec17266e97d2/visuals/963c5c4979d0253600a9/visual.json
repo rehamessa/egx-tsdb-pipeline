@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_measures.Traded Value Last Day",
-              "nativeQueryRef": "Traded Value Last Day"
+              "nativeQueryRef": "Traded value, last day",
+              "displayName": "Traded value, last day"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "_measures.Best Sector",
-              "nativeQueryRef": "Best Sector (2+ stocks)"
+              "nativeQueryRef": "Best sector (2+ stocks)",
+              "displayName": "Best sector (2+ stocks)"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "_measures.Volatility",
-              "nativeQueryRef": "Volatility"
+              "nativeQueryRef": "Yearly volatility",
+              "displayName": "Yearly volatility"
             }
           ]
         }

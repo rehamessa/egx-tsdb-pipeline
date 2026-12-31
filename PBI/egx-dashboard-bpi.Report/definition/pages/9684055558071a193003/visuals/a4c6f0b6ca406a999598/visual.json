@@ -5,7 +5,7 @@
     "x": 24.12881267181568,
     "y": 504.29218484094775,
     "z": 0,
-    "height": 191.82406074093467,
+    "height": 191.708,
     "width": 1235.3952087969628,
     "tabOrder": 0
   },
@@ -82,6 +82,27 @@
               "expr": {
                 "Literal": {
                   "Value": "'Published totals only. Sources: EGX, Enterprise, Al Mal. Brokers: Jan to Sep 2026.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }

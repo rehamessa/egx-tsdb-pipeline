@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_measures.KYC Passed",
-              "nativeQueryRef": "KYC Passed"
+              "nativeQueryRef": "Users who passed KYC",
+              "displayName": "Users who passed KYC"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "_measures.Never Invested",
-              "nativeQueryRef": "Never Invested"
+              "nativeQueryRef": "Passed KYC, never invested",
+              "displayName": "Passed KYC, never invested"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "_measures.KYC Invested %",
-              "nativeQueryRef": "KYC Invested %"
+              "nativeQueryRef": "Passed KYC and invested",
+              "displayName": "Passed KYC and invested"
             }
           ]
         }

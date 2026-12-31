@@ -1,47 +1,33 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "1ddb2d6d4010c80d0cc1",
+  "name": "reh047f6f712e064b00c",
   "position": {
-    "x": 24.12881267181568,
-    "y": 6.03220316795392,
-    "z": 8000,
-    "height": 63.941353580311556,
-    "width": 63.941353580311556,
-    "tabOrder": 8000
+    "x": 24,
+    "y": 698,
+    "z": 9004,
+    "height": 20,
+    "width": 1232,
+    "tabOrder": 9004
   },
   "visual": {
-    "visualType": "image",
+    "visualType": "textbox",
     "objects": {
-      "image": [
+      "general": [
         {
           "properties": {
-            "sourceFile": {
-              "image": {
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'logo-white.png'"
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Independent portfolio project. Not affiliated with or endorsed by Wilzy. Built on public data. All users on this page are simulated.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#4F7178"
                     }
                   }
-                },
-                "url": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "logo-white9869547354444287.png"
-                    }
-                  }
-                },
-                "scaling": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'Normal'"
-                    }
-                  }
-                }
+                ]
               }
-            }
+            ]
           }
         }
       ]
@@ -61,19 +47,6 @@
         }
       ],
       "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "lockAspect": [
         {
           "properties": {
             "show": {
